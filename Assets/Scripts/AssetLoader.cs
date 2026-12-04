@@ -22,6 +22,9 @@ public class AssetLoader : MonoBehaviour
     public Theme OceanStage_Theme;
     public Theme GardensStage_Theme;
     public Theme ForestStage_Theme;
+    public Theme DarkStage_Theme;
+    public Theme WhiteStage_Theme;
+
     
     public Theme WoodenStage_Theme;
     public Theme OreStage_Theme;

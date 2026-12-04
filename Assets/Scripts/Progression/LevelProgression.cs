@@ -7,7 +7,6 @@ using UnityEngine.UI;
 public class LevelProgression : MonoBehaviour
 {
 
-    [SerializeField] private Scrollbar visual;
 
     [SerializeField] private TextMeshProUGUI TurnText;
     
@@ -37,6 +36,8 @@ public class LevelProgression : MonoBehaviour
             new OceanStage(),
             new GardensStage(),
             new ForestStage(),
+            new DarkStage(),
+            new WinterStage(),
             
             new WoodBlockStage(),
             new OreStage(),
@@ -47,19 +48,20 @@ public class LevelProgression : MonoBehaviour
 
     private void Update()
     {
-        visual.size = Math.Min(ScoreManagement.Instance.Score / ScoreReq, 1f);
-        
         TurnText.text = "Turn " + CurrentTurn + "/" + GameManager.Instance.TurnLimit;
-
         
-        if (CurrentTurn > GameManager.Instance.TurnLimit) GameManager.Instance.EndRun();
+        if (CurrentTurn > GameManager.Instance.TurnLimit)
+        {
+            if (LayerProgression.Instance.GetCurrentEvent() == EventType.BonusStage) GameManager.Instance.WonStage();
+            else GameManager.Instance.EndRun();
+        }
     }
 
     public void CheckIfWonStage()
     {
-        bool shop = ShopManager.instance == null || !ShopManager.instance.active;
+        bool notinshop = ShopManager.instance == null || !ShopManager.instance.active;
         
-        if (ScoreReq <= ScoreManagement.Instance.Score && shop) GameManager.Instance.WonStage();
+        if (ScoreReq <= ScoreManagement.Instance.Score && notinshop && LayerProgression.Instance.GetCurrentEvent() != EventType.BonusStage) GameManager.Instance.WonStage();
     }
 
     private void Awake()

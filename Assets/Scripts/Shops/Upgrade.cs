@@ -46,8 +46,6 @@ public class Upgrade : ShopItem
         if (string.IsNullOrWhiteSpace(displayName)) return null;
 
         string normalizedName = NormalizeSpriteName(displayName);
-        // Search all assets in the folder and load them as Sprite. FindAssets("t:Sprite")
-        // can omit texture assets depending on their importer state.
         string[] assetGuids = AssetDatabase.FindAssets(string.Empty, new[] { "Assets/Sprites/UpgradeSprites" });
         foreach (string guid in assetGuids)
         {
@@ -69,7 +67,7 @@ public class Upgrade : ShopItem
 
     public void OnActivate()
     {
-        if (Visual != null)Visual.StartCoroutine(Visual.OnActivate());
+        if (Visual != null && Visual.gameObject.activeInHierarchy) Visual.StartCoroutine(Visual.OnActivate());
     }
 
     
@@ -83,6 +81,8 @@ public class Upgrade : ShopItem
     {
         yield return new WaitForEndOfFrame();
         GameManager.Instance.Perks.Remove(this);
+        if (this is BlockPaletteUpgrade)
+            BlockPlacementArea.instance?.FillBlocks(refill: true);
         ShopManager.instance.shopInventory.Upgrades.Add(this);
         yield return new WaitForEndOfFrame();
         GameObject.Destroy(Visual.gameObject);

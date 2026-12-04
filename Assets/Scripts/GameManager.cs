@@ -107,6 +107,8 @@ public class GameManager : MonoBehaviour
         //ToDo: When an upgrade is added, schedule to update area at the end of the frame, instead of updating every time one is added
         upgradeArea.UpdateArea();
         upgrade.OnAdded();
+        if (upgrade is BlockPaletteUpgrade)
+            BlockPlacementArea.instance?.FillBlocks(refill: true);
         return true;
         }
         return false;
@@ -117,6 +119,8 @@ public class GameManager : MonoBehaviour
         if (Perks.Contains(upgrade))
         {
             Perks.Remove(upgrade);
+            if (upgrade is BlockPaletteUpgrade)
+                BlockPlacementArea.instance?.FillBlocks(refill: true);
             return true;
         }
         return false;

@@ -116,6 +116,7 @@ public class ScoreManagement : MonoBehaviour
     
     private void ChangeScore(int amount, Vector2 pos = new Vector2())
     {
+        if (amount == 0) return;
         foreach (GameModifier u in GameManager.Instance.GameModifiers())        {
             Debug.Log($"Upgrade: {(u == null ? "NULL" : u.ToString())}");
             amount = u.ScoreGained(amount);

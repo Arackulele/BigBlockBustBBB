@@ -14,7 +14,9 @@ public class ScorePoint : MonoBehaviour
     void Start()
     {
         LifeTime += UnityEngine.Random.Range(0.01f, 0.06f);
-        transform.GetComponent<TextMeshPro>().text = "+" + Amount;
+        if (LayerProgression.Instance.GetCurrentEvent() == EventType.BossStage)
+            transform.GetComponent<TextMeshPro>().text = "-" + Amount;
+        else transform.GetComponent<TextMeshPro>().text = "+" + Amount;
         transform.localScale *= Math.Min(1 + (Amount * 0.01f), 4);
         goalPos = ScoreManagement.Instance.transform.position;
         originalPos = transform.position;

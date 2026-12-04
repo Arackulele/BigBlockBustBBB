@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class BossStage : Stage
 {
-    public virtual int AttackCooldown() => 1;
+    public virtual int AttackCooldown => 1;
     
     public virtual void Attack() {}
 
@@ -47,17 +47,17 @@ public class BossStage : Stage
 
     public override void OnAdded()
     {
-        CurrentCooldown = AttackCooldown();
+        CurrentCooldown = AttackCooldown;
     }
 
     public override void OnTurnPassed(int turn)
     {
         CurrentCooldown--;
 
-        if (AttackCooldown() <= 0)
+        if (CurrentCooldown <= 0)
         {
             Attack();
-            CurrentCooldown = AttackCooldown();
+            CurrentCooldown = AttackCooldown;
         }
     }
 
@@ -74,8 +74,8 @@ public class BossStage : Stage
         //this is way more code than is necessary to accomplish this, ill just use rich text formatting next time
         compound += " " + AttackDesc();
         compound += " Attacks every ";
-        if (AttackCooldown() == 1) compound += " turn.";
-        else compound += "" + AttackCooldown() +  " turns.";
+        if (AttackCooldown == 1) compound += " turn.";
+        else compound += "" + AttackCooldown +  " turns.";
         
 
         return compound;

@@ -86,6 +86,11 @@ public class GameBoard : MonoBehaviour
     {
         return GridObjects[position.x, position.y];
     }
+    
+    public BlockScript GetBlockInterfaceAtPosition(Vector2Int position)
+    {
+        return GridObjects[position.x, position.y].GetComponent<BlockScript>();
+    }
 
     public Vector3 GetRealPosition(Vector2Int pos)
     {
@@ -111,6 +116,7 @@ public class GameBoard : MonoBehaviour
         Sprite s = ThemerScript.Instance.CurrentTheme.BlockSprites.GetRandomItem();
         SetBlockAtPos(pos.x, pos.y, c, s);
     }
+    
     
     public void SetBlockUnclearable(Vector2Int pos)
     {

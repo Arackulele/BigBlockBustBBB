@@ -16,10 +16,20 @@ public class LayerProgression : MonoBehaviour
     {
         Instance = this;
         GenerateNewLayer(0);
+        SelectStageForEvent(CurrentLayer[CurrentPosition]);
     }
 
     public void GenerateNewLayer(int Depth)
     {
+        if (CurrentLayer == null)
+        {
+            CurrentLayer = new List<EventType>();
+        }
+        else
+        {
+            CurrentLayer.Clear();
+        }
+
         int counter = 1;
         int max = 12;
 
@@ -42,29 +52,49 @@ public class LayerProgression : MonoBehaviour
     {
         if (CurrentLayer.Count <= CurrentPosition + 1)
         {
+            EventType completedEvent = CurrentLayer[CurrentPosition];
             CurrentPosition = 0;
             GenerateNewLayer(0);
+            SwitchEvent(completedEvent, CurrentLayer[0]);
+            return;
         }
         
         SwitchEvent(CurrentLayer[CurrentPosition], CurrentLayer[CurrentPosition+1]);
         
     }
 
+    public EventType GetCurrentEvent()
+    {
+        return CurrentLayer[CurrentPosition];
+    }
+
     private void SwitchEvent(EventType from, EventType to)
     {
         switch (from)
-        { 
+        {
             case EventType.BossStage:
             case EventType.RegularStage:
             case EventType.BonusStage:
                 SwitchFromStageHelper();
                 break;
-            
-            case  EventType.Shop:
+            case EventType.Shop:
                 ShopManager.instance.ExitShop();
                 break;
         }
+
         CurrentPosition++;
+        // Choose the next stage as soon as the current stage is completed.
+        // This establishes a baseline before a shop opens, while any reroll
+        // performed in that shop remains the final selection.
+        if (from != EventType.Shop && to == EventType.RegularStage)
+        {
+            SelectStageForEvent(to);
+        }
+        else if (to == EventType.BossStage || to == EventType.BonusStage)
+        {
+            SelectStageForEvent(to);
+        }
+
         switch (to)
         {
             case EventType.BossStage:
@@ -75,22 +105,41 @@ public class LayerProgression : MonoBehaviour
                 ScoreManagement.Instance.Score = 0;
                 LevelProgression.instance.ScoreReq = GameManager.Instance.CurrentStage.ScoreReq();
                 GameBoard.instance.EmptyBoard();
-            
-                //Since a stage should be added when the round starts, and isnt added through the normal upgrade process, we go through the trigger here
                 GameManager.Instance.CurrentStage.OnAdded();
                 break;
-            
-            case EventType.Shop :
-                if (CurrentLayer[CurrentPosition+1] == EventType.RegularStage) GameManager.Instance.CurrentStage = LevelProgression.instance.SelectNewStage();
-                if (CurrentLayer[CurrentPosition+1] == EventType.BossStage)    GameManager.Instance.CurrentStage = new RowClearingBoss();
-                if (CurrentLayer[CurrentPosition+1] == EventType.BonusStage)   GameManager.Instance.CurrentStage = new DefaultStage();
-
+            case EventType.Shop:
+                int nextPosition = CurrentPosition + 1;
+                if (nextPosition < CurrentLayer.Count && IsStageEvent(CurrentLayer[nextPosition]))
+                {
+                    SelectStageForEvent(CurrentLayer[nextPosition]);
+                }
                 ShopManager.instance.GoToShop();
                 break;
         }
-
     }
 
+    private static bool IsStageEvent(EventType eventType)
+    {
+        return eventType == EventType.RegularStage
+               || eventType == EventType.BossStage
+               || eventType == EventType.BonusStage;
+    }
+
+    private static void SelectStageForEvent(EventType eventType)
+    {
+        switch (eventType)
+        {
+            case EventType.RegularStage:
+                GameManager.Instance.CurrentStage = LevelProgression.instance.SelectNewStage();
+                break;
+            case EventType.BossStage:
+                GameManager.Instance.CurrentStage = new RowClearingBoss();
+                break;
+            case EventType.BonusStage:
+                GameManager.Instance.CurrentStage = new LineClearBonusStage();
+                break;
+        }
+    }
     private void SwitchFromStageHelper()
     {
         if (!GameManager.Instance.HasModifier<KeepCombo>()) ScoreManagement.Instance.Combo = 1;
