@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -8,9 +9,15 @@ public class ScoreManagement : MonoBehaviour
     
     [SerializeField]
     private GameObject ScoreGiverPrefab;
+    
+    [SerializeField]
+    private GameObject MoneyGiverPrefab;
+
 
     [SerializeField]
     private GameObject MultVisualPrefab;
+    
+    
 
     public static ScoreManagement Instance;
 
@@ -54,7 +61,7 @@ public class ScoreManagement : MonoBehaviour
     
     public void AddScoreNegative(int amount, Vector2 pos = new Vector2())
     {
-        ChangeScore(amount, pos);
+        ChangeScore(-amount, pos);
     }
 
     public void ClearLine(int amount, List<Vector2Int> ClearedBlocks, int clearCountRows, int clearCountCollumns, int clearCountMisc, Vector2 pos = new Vector2())
@@ -117,7 +124,7 @@ public class ScoreManagement : MonoBehaviour
     private void ChangeScore(int amount, Vector2 pos = new Vector2())
     {
         if (amount == 0) return;
-        foreach (GameModifier u in GameManager.Instance.GameModifiers())        {
+        foreach (GameModifier u in GameManager.Instance.GameModifiers()) {
             Debug.Log($"Upgrade: {(u == null ? "NULL" : u.ToString())}");
             amount = u.ScoreGained(amount);
         }
@@ -131,7 +138,36 @@ public class ScoreManagement : MonoBehaviour
     private void PutScoreAndMoney(int amount, Vector2 pos = new Vector2())
     {
         PutScore(amount, pos);
-        ScoreManagement.Instance.UnspentScore += Math.Max(0, amount*(0.1 * ScoreManagement.Instance.MoneyMult));
+        PutMoney(amount * 0.1, pos);
+    }
+    
+    public void PutMoney(double amount, Vector2 pos = new Vector2())
+    {
+        if (amount <= 0) return;
+        amount *= MoneyMult;
+
+        StartCoroutine(PutMoneyPoints(amount, pos));
+    }
+
+    private IEnumerator PutMoneyPoints(double amount, Vector2 pos)
+    {
+        //this is just to make it look satisfying and cool
+        int pointCount = amount > 10 ? 10 : (int)Math.Ceiling(amount);
+        double amountPerPoint = amount > 10 ? amount / pointCount : 1;
+
+        for (int i = 0; i < pointCount; i++)
+        {
+            double pointAmount = amount > 10
+                ? amountPerPoint
+                : Math.Min(1, amount - i);
+
+            GameObject g = Instantiate(MoneyGiverPrefab);
+            g.transform.position = pos;
+            g.GetComponent<MoneyPoint>().Amount = pointAmount;
+
+            if (i < pointCount - 1)
+                yield return new WaitForSeconds(0.06f);
+        }
     }
 
     public void DepleteMult()

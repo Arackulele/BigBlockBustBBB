@@ -13,7 +13,7 @@ public class EatMultConsumable : Consumable
 
     public override void OnDrop(Vector2 pos)
     {
-        ScoreManagement.Instance.UnspentScore += ScoreManagement.Instance.Combo * 7;
+        ScoreManagement.Instance.PutMoney(ScoreManagement.Instance.Combo * 7);
         ScoreManagement.Instance.DepleteMult();
         UsedUp();
     }

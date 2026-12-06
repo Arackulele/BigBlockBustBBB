@@ -13,6 +13,6 @@ public class TurnPassMoney : Upgrade
     public override void OnTurnPassed(int Turn)
     {
         OnActivate();
-        ScoreManagement.Instance.UnspentScore += 2;
+        ScoreManagement.Instance.PutMoney(2, Visual.transform.position);
     }
 }

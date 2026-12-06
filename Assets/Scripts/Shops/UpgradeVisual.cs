@@ -88,7 +88,7 @@ public class UpgradeVisual : DraggableObject
         }
         else
         {
-            ScoreManagement.Instance.UnspentScore += upgrade.price() * 0.5f;
+            ScoreManagement.Instance.PutMoney(upgrade.price() * 0.5f, transform.position);
             upgrade.Remove(); 
         }
     }

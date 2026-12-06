@@ -31,7 +31,7 @@ public class ScorePoint : MonoBehaviour
 
     void Update()
     {
-        LifeTime += Time.deltaTime + Math.Max(0, LifeTime * 0.07f);
+        LifeTime += Time.deltaTime * (1 + Math.Max(0, LifeTime * 6f));
         if (LifeTime > 0) transform.position = Vector2.Lerp(originalPos, goalPos, LifeTime);
 
         if (LifeTime > 1)

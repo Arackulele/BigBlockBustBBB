@@ -21,7 +21,7 @@ public class LineClearBonusStage : BonusStage
         consecutiveLineClears++;
         lineClearThisTurn = true;
 
-        ScoreManagement.Instance.UnspentScore += consecutiveLineClears * consecutiveLineClears * 5;
+        ScoreManagement.Instance.PutMoney(consecutiveLineClears * consecutiveLineClears);
         return 0;
     }
 

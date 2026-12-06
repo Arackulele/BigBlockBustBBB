@@ -16,7 +16,7 @@ public class GainMoneySingleBlock : Upgrade
         if (placedPositions.Count == 1)
         {
             OnActivate();
-            ScoreManagement.Instance.UnspentScore += 4;
+            ScoreManagement.Instance.PutMoney(4, GameBoard.instance.GetRealPosition(placedPositions[0]));
             return 8;
         }
         else return 0;

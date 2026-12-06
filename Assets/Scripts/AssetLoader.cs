@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AssetLoader : MonoBehaviour
@@ -9,7 +10,7 @@ public class AssetLoader : MonoBehaviour
     
     public GameObject ConsumableTemplate;
     
-    
+    public GameObject AudioSourceTemplate;
     
     //Themes
     public Theme Shop_Theme;
@@ -38,6 +39,13 @@ public class AssetLoader : MonoBehaviour
     public BlockDatabase DiagonalBlockPalette;
     public BlockDatabase FullLineBlockPalette;
     public BlockDatabase SingleBlockPalette;
+    
+    public ParticleSystem ComboParticles;
+    public ParticleSystem LineClearParticles;
+    
+    public List<AudioClip> BlockPlaceSounds;
+    public List<AudioClip> LineClearSounds;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()

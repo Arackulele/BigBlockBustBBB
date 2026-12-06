@@ -14,6 +14,6 @@ public class BonusStage : Stage
 
     public override void OnAdded()
     {
-        LevelProgression.instance.CurrentTurn += (int)LevelProgression.instance.CurrentTurn/2;
+        LevelProgression.instance.CurrentTurn += (int)GameManager.Instance.TurnLimit/2;
     }
 }

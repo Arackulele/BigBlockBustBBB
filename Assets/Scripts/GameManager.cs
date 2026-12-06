@@ -13,6 +13,9 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     public Stage CurrentStage = new DefaultStage();
+    
+    public EffectsManager fx = new EffectsManager();
+
 
     [SerializeField]
     private GameObject EndScreen;
@@ -42,8 +45,6 @@ public class GameManager : MonoBehaviour
     public ObjectSwitcher areaswitcher;
 
     private bool stageTransitionInProgress;
-    
-
 
 
 
@@ -54,16 +55,14 @@ public class GameManager : MonoBehaviour
         transitiontype.transitionSpeed = 1.8f;
         StartCoroutine(StartGame());
     }
-
-    private void Start()
-    {
-    }
+    
 
     public List<GameModifier> GameModifiers()
     {
         List<GameModifier> FinalList = new List<GameModifier>();
         FinalList.AddRange(Perks);
         if (CurrentStage != null) FinalList.Add(CurrentStage);
+        FinalList.Add(fx);
         return FinalList;
     }
 

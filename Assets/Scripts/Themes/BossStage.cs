@@ -27,21 +27,21 @@ public class BossStage : Stage
     public override int ScoreReq()
     {
         int x = LevelProgression.instance.CurrentLayer;
-        int y = 0;
+        int y;
         switch (x)
         {
             default: case 1:
                 y = 1000;
                 break;
             case 2:
-                y = 3000;
+                y = 2400;
                 break;
             case 3:
-                y = 11000;
+                y = 9800;
                 break;
         }
         
-        double req = (1000 + y) * pointsmod;
+        double req = y * pointsmod;
         return req.RoundOff();
     }
 

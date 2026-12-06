@@ -15,7 +15,7 @@ public class Upgrade : ShopItem
 
     public override float baseprice => 26;
     
-    private UpgradeVisual Visual;
+    protected UpgradeVisual Visual;
 
     public override GameObject createVisual(Transform par)
     {

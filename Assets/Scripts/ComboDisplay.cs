@@ -26,7 +26,7 @@ public class ComboDisplay : MonoBehaviour
 
     void Update()
     {
-        LifeTime += Time.deltaTime + Math.Max(0, LifeTime * 0.07f);
+        LifeTime += Time.deltaTime * (1 + Math.Max(0, LifeTime * 5f));
         if (LifeTime > 0) transform.position = Vector2.Lerp(originalPos, goalPos, LifeTime);
         TextMeshPro TM = transform.GetComponent<TextMeshPro>();
         TM.color = new Color(TM.color.r, TM.color.g, TM.color.b, Mathf.Lerp(1.2f, 0, LifeTime));

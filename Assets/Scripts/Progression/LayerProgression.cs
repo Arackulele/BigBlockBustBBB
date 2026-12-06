@@ -9,13 +9,15 @@ public class LayerProgression : MonoBehaviour
     public List<EventType> CurrentLayer;
 
     private int CurrentPosition = 0;
+
+    public int Depth = 0;
     
     
 
     private void Start()
     {
         Instance = this;
-        GenerateNewLayer(0);
+        GenerateNewLayer(Depth);
         SelectStageForEvent(CurrentLayer[CurrentPosition]);
     }
 
@@ -31,13 +33,14 @@ public class LayerProgression : MonoBehaviour
         }
 
         int counter = 1;
-        int max = 12;
+        int max = 13;
 
         while (counter <= max)
         {
            //this is probably cleaner as a switch statement, actually maybe not i think the if else looks better
-           if (counter == max - 1) CurrentLayer.Add(EventType.BossStage);
-           else if (counter == max) CurrentLayer.Add(EventType.BonusStage);
+           if (counter == max - 2) CurrentLayer.Add(EventType.BossStage);
+           else if (counter == max - 1) CurrentLayer.Add(EventType.BonusStage);
+           else if (counter == max) CurrentLayer.Add(EventType.Shop);
            else if (counter == 2) CurrentLayer.Add(EventType.Shop);
            //this will be random event in the future
            else if (counter % 2 == 0) CurrentLayer.Add(EventType.Shop);
@@ -52,9 +55,10 @@ public class LayerProgression : MonoBehaviour
     {
         if (CurrentLayer.Count <= CurrentPosition + 1)
         {
+            Depth++;
             EventType completedEvent = CurrentLayer[CurrentPosition];
             CurrentPosition = 0;
-            GenerateNewLayer(0);
+            GenerateNewLayer(Depth);
             SwitchEvent(completedEvent, CurrentLayer[0]);
             return;
         }
@@ -83,9 +87,6 @@ public class LayerProgression : MonoBehaviour
         }
 
         CurrentPosition++;
-        // Choose the next stage as soon as the current stage is completed.
-        // This establishes a baseline before a shop opens, while any reroll
-        // performed in that shop remains the final selection.
         if (from != EventType.Shop && to == EventType.RegularStage)
         {
             SelectStageForEvent(to);

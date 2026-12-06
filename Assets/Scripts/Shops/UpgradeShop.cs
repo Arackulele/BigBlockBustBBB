@@ -131,5 +131,11 @@ public class UpgradeShop : UpgradeInventory
             
         }
         
+        Debug.Log("Upgrade Count Breakdown: " +
+                  "\n Common Upgrades:" +  CommonUpgrades.Count +
+                  "\n Rare Upgrades:" +  RareUpgrades.Count +
+                  "\n Epic Upgrades:" +  EpicUpgrades.Count +
+                  "\n Total Upgrades:" +  Upgrades.Count
+                  );
     }
 }
