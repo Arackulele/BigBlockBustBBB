@@ -43,7 +43,8 @@ public class LevelProgression : MonoBehaviour
             new OreStage(),
             new MossStage(),
             new MountainStage(),
-            new MarbleStage()
+            new MarbleStage(),
+            new CircuitStage()
         };
 
     private void Update()

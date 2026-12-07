@@ -40,7 +40,8 @@ public class UpgradeShop : UpgradeInventory
             new RemoveDiagonals(),
             new GainMoneySingleBlock(),
             new AddFullLines(),
-            new AddSingleBlocks()
+            new AddSingleBlocks(),
+            new AddMultEarly()
         };
     
     public List<Upgrade> CommonUpgrades = new List<Upgrade>();

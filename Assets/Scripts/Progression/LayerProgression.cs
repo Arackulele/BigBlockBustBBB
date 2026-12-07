@@ -144,7 +144,7 @@ public class LayerProgression : MonoBehaviour
     private void SwitchFromStageHelper()
     {
         if (!GameManager.Instance.HasModifier<KeepCombo>()) ScoreManagement.Instance.Combo = 1;
-        LevelProgression.instance.CurrentTurn = 0;
+        LevelProgression.instance.CurrentTurn = 1;
         LevelProgression.instance.CurrentStage++;
     }
     

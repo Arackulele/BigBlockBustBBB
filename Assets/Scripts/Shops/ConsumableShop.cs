@@ -40,7 +40,7 @@ public class ConsumableShop : ConsumableInventory
     public float EpicChance()
     {
         float x = LevelProgression.instance.CurrentStage;
-        return (float)math.min(12, 0.3 + x * x/20 );
+        return (float)math.min(14, 0.3 + x * x/20 );
     } 
     
     public List<Consumable> Consumables = new List<Consumable>();

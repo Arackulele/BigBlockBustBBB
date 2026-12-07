@@ -9,14 +9,14 @@ public class GainMultTemp : Upgrade
     public override string name => "Ice Cube";
 
     public override string description() =>
-        "Gain <color=red>" + Mult + "</color> mult, this decreases by 0.2 mult after every stage.";
+        "Gain <color=red>" + Mult + "</color> mult, this decreases by 0.3 mult after every stage.";
 
     private double Mult = 4;
 
     public override void OnStageCleared()
     {
         OnActivate();
-        if (Mult > 0) Mult -= 0.2;
+        if (Mult > 0) Mult -= 0.3;
         if (Mult < 0) Mult = 0;
     }
     
