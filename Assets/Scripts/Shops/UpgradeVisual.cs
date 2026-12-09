@@ -25,6 +25,12 @@ public class UpgradeVisual : DraggableObject
 
         ItemSprite.sprite = upgrade.sprite;
 
+        UpdatePrices();
+
+    }
+
+    public void UpdatePrices()
+    {
         if (IsShop)
         {
             price.color = Color.softYellow;
@@ -35,7 +41,6 @@ public class UpgradeVisual : DraggableObject
             price.color = Color.darkOrange;
             price.text = (upgrade.price() * 0.5f).ToString();
         }
-        
     }
 
     //this is lowk kinda hacky

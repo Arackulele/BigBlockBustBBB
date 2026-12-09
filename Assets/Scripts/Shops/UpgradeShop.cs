@@ -41,7 +41,8 @@ public class UpgradeShop : UpgradeInventory
             new GainMoneySingleBlock(),
             new AddFullLines(),
             new AddSingleBlocks(),
-            new AddMultEarly()
+            new AddMultEarly(),
+            new ScaleCost()
         };
     
     public List<Upgrade> CommonUpgrades = new List<Upgrade>();

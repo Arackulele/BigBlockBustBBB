@@ -28,8 +28,6 @@ public class ConsumableVisual : DraggableObject
     public void Start()
     {
         Awake();
-        name.text = Consumable.name;
-        desc.text = Consumable.description();
         if (IsShop)
         {
             price.gameObject.SetActive(true);
@@ -38,6 +36,12 @@ public class ConsumableVisual : DraggableObject
     }
 
     public Consumable Consumable;
+    
+    void FixedUpdate()
+    {
+        name.text = Consumable.name;
+        desc.text = Consumable.description();
+    }
 
 
     protected override bool TryGetValidDropPosition(out Vector2 validPosition)

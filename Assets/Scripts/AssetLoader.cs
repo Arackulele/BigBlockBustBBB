@@ -32,7 +32,7 @@ public class AssetLoader : MonoBehaviour
     public Theme MossStage_Theme;
     public Theme MountainStage_Theme;
     public Theme MarbleStage_Theme;
-
+    public Theme CircuitStage_Theme;
     
     public BlockDatabase DefaultBlockPalette;
     public BlockDatabase TetrominoBlockPalette;

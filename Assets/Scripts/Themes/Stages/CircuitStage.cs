@@ -13,7 +13,7 @@ public class CircuitStage : Stage
 
     public override double pointsmod => 1.2;
 
-    public override Theme Theme { get => AssetLoader.Instance.MarbleStage_Theme; }
+    public override Theme Theme { get => AssetLoader.Instance.CircuitStage_Theme; }
 
     public override float LineClearModifier(List<Vector2Int> clearedBlocks, int clearCountRows, int clearCountCollumns, int clearCountMisc)
     {

@@ -19,8 +19,6 @@ public class ShopItem : GameModifier
 
         double generatedPrice = Cost();
         
-
-        
         cachedPrice = generatedPrice;
         return cachedPrice.Value;
     }

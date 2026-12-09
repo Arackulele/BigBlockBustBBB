@@ -6412,6 +6412,20 @@ MonoBehaviour:
       bottomLeft: {r: 0, g: 0, b: 0, a: 0}
       bottomRight: {r: 0, g: 0, b: 0, a: 0}
     TotalScoreTextColor: {r: 0.85660374, g: 0.4836504, b: 0.25051606, a: 1}
+  CircuitStage_Theme:
+    BlockSprites:
+    - {fileID: 21300000, guid: 15fb09049fa5fdb45b9a2a7c96026185, type: 3}
+    BlockColors:
+    - {r: 1, g: 1, b: 1, a: 1}
+    BGMaterial: {fileID: 2100000, guid: 0b34c80243d54ab49a2c0b839d784bc4, type: 2}
+    BordBackgroundColor: {r: 0.2366553, g: 0.2830189, b: 0.21733715, a: 1}
+    UIBorderColor: {r: 0.5018867, g: 0.5018867, b: 0.5018867, a: 1}
+    ScoreTextColor:
+      topLeft: {r: 0, g: 0, b: 0, a: 0}
+      topRight: {r: 0, g: 0, b: 0, a: 0}
+      bottomLeft: {r: 0, g: 0, b: 0, a: 0}
+      bottomRight: {r: 0, g: 0, b: 0, a: 0}
+    TotalScoreTextColor: {r: 0.9622642, g: 0.75821817, b: 0, a: 1}
   DefaultBlockPalette: {fileID: 11400000, guid: 64aef9111b3a0ee418a379455cadc8f7, type: 2}
   TetrominoBlockPalette: {fileID: 11400000, guid: 36bfbcd52403f20c5b70b9dfeb2be48b, type: 2}
   DiagonalBlockPalette: {fileID: 11400000, guid: 7cf50dbdc06d4f0dd8cc4e40fd88ec04, type: 2}

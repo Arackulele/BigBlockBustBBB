@@ -25,6 +25,7 @@ public class ConsumableShop : ConsumableInventory
             new GainScoreConsumableBig(),
             new ColumnFillConsumable(),
             new RowFillConsumable(),
+            new PrecisionBombConsumable()
         };
     
     List<Consumable> CommonConsumables = new List<Consumable>();
