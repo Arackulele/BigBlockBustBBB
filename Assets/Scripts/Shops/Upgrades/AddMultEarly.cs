@@ -8,11 +8,11 @@ public class AddMultEarly : Upgrade
     
     public override string name => "Ceramic Mug";
 
-    public override string description() => "On the first turn of a stage, gain 4 mult.";
+    public override string description() => "On the first turn of a stage, gain 6 mult.";
 
     public override float GlobalPointsMultiplier()
     {
-        if (LevelProgression.instance.CurrentTurn < 2) return 4;
+        if (LevelProgression.instance.CurrentTurn < 2) return 6;
         return 0;
     }
 }

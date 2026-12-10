@@ -17,6 +17,7 @@ public class ScaleCost : Upgrade
 
     public override void OnStageCleared()
     {
+        OnActivate();
         sellValue = Mathf.Min(sellValue * 1.1f, 400f);
         Visual.UpdatePrices();
     }
