@@ -93,8 +93,10 @@ public class LevelProgression : MonoBehaviour
         Type previousStageType = GameManager.Instance?.CurrentStage?.GetType();
         Stage selected;
 
-        if (UnityEngine.Random.Range(0f, 100f) <= RareChance) selected = RareStage.GetRandomItem();
-        else if (UnityEngine.Random.Range(0f, 100f) <= EpicChance) selected = EpicStage.GetRandomItem();
+        if (UnityEngine.Random.Range(0f, 100f) * 
+                ScoreManagement.Instance.LuckModifier()
+                    <= RareChance) selected = RareStage.GetRandomItem();
+        //else if (UnityEngine.Random.Range(0f, 100f) <= EpicChance) selected = EpicStage.GetRandomItem();
         else selected = CommonStage.GetRandomItem();
 
         selected ??= StageIndex.GetRandomItem();

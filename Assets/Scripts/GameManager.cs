@@ -16,7 +16,6 @@ public class GameManager : MonoBehaviour
     
     public EffectsManager fx = new EffectsManager();
 
-
     [SerializeField]
     private GameObject EndScreen;
 

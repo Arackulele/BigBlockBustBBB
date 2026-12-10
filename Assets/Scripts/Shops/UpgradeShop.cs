@@ -44,7 +44,10 @@ public class UpgradeShop : UpgradeInventory
             new AddMultEarly(),
             new ScaleCost(),
             new RetriggerFirstLine(),
-            new GainFruitTurn()
+            new GainFruitTurn(),
+            new GainLuck(),
+            new GainScoreRareStage(),
+            new GainLuckTemp()
         };
     
     public List<Upgrade> CommonUpgrades = new List<Upgrade>();
@@ -54,12 +57,14 @@ public class UpgradeShop : UpgradeInventory
     public float RareChance()
     {
         float x = LevelProgression.instance.CurrentStage;
+        x *= ScoreManagement.Instance.LuckModifier();
         return (float)math.min(50, 4.2 + x/2 + ((x*x)/9));
     } 
     
     public float EpicChance()
     {
         float x = LevelProgression.instance.CurrentStage;
+        x *= ScoreManagement.Instance.LuckModifier();
         return (float)math.min(35, 0.5 + ((x*x)/42));
     } 
     

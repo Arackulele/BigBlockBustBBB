@@ -88,6 +88,9 @@ public class UpgradeVisual : DraggableObject
     {
         if (IsShop && GameManager.Instance.AddUpgrade(upgrade))
         {
+            foreach (GameModifier u in GameManager.Instance.GameModifiers())        { 
+                u.OnItemPurchased(upgrade);
+            }
             ScoreManagement.Instance.UnspentScore -= upgrade.price();
             Destroy(gameObject);
         }

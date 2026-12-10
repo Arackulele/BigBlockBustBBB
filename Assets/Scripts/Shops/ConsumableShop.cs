@@ -26,7 +26,9 @@ public class ConsumableShop : ConsumableInventory
             new ColumnFillConsumable(),
             new RowFillConsumable(),
             new PrecisionBombConsumable(),
-            new GainScoreRawConsumable()
+            new GainScoreRawConsumable(),
+            new LuckIncreaseConsumable(),
+            new MoneyIncreaseConsumable()
         };
     
     List<Consumable> CommonConsumables = new List<Consumable>();
@@ -36,12 +38,14 @@ public class ConsumableShop : ConsumableInventory
     public float RareChance()
     {
         float x = LevelProgression.instance.CurrentStage;
+        x *= ScoreManagement.Instance.LuckModifier();
         return (float)math.min(40, 8 + x);
     } 
     
     public float EpicChance()
     {
         float x = LevelProgression.instance.CurrentStage;
+        x *= ScoreManagement.Instance.LuckModifier();
         return (float)math.min(14, 0.3 + x * x/20 );
     } 
     

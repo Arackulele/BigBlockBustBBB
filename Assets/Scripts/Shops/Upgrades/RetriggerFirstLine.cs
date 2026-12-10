@@ -5,7 +5,7 @@ using UnityEngine;
 public class RetriggerFirstLine : Upgrade
 {
 
-    public override Rarity rarity { get => Rarity.Rare; }
+    public override Rarity rarity { get => Rarity.Epic; }
     
     public override string name => "Retro CD";
 

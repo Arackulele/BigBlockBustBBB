@@ -96,6 +96,9 @@ public class ConsumableVisual : DraggableObject
         if (IsShop && GameManager.Instance.AddConsumable(Consumable))
         {
             ScoreManagement.Instance.UnspentScore -= Consumable.price();
+            foreach (GameModifier u in GameManager.Instance.GameModifiers())        { 
+                u.OnItemPurchased(Consumable);
+            }
             Destroy(gameObject);
         }
         else if (!IsShop)

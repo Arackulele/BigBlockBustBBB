@@ -80,6 +80,9 @@ public class LayerProgression : MonoBehaviour
             case EventType.RegularStage:
             case EventType.BonusStage:
                 SwitchFromStageHelper();
+                 foreach (GameModifier u in GameManager.Instance.GameModifiers())        { 
+                    u.OnStageCleared();
+                 }
                 break;
             case EventType.Shop:
                 ShopManager.instance.ExitShop();
@@ -107,6 +110,10 @@ public class LayerProgression : MonoBehaviour
                 LevelProgression.instance.ScoreReq = GameManager.Instance.CurrentStage.ScoreReq();
                 GameBoard.instance.EmptyBoard();
                 GameManager.Instance.CurrentStage.OnAdded();
+                
+                foreach (GameModifier u in GameManager.Instance.GameModifiers())        { 
+                    u.OnStageStarted(GameManager.Instance.CurrentStage);
+                }
                 break;
             case EventType.Shop:
                 int nextPosition = CurrentPosition + 1;

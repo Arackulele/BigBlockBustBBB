@@ -29,11 +29,23 @@ public class ScoreManagement : MonoBehaviour
 
     public int Combo = 1;
 
+    public float BaseLuck;
+    public float LuckModifier()
+    {
+        float l = BaseLuck;
+        foreach (GameModifier u in GameManager.Instance.GameModifiers())        {
+            Debug.Log($"Upgrade: {(u == null ? "NULL" : u.ToString())}");
+            l += u.LuckModifier();
+        }
+        return l;
+    }
+
+
     
     public ScoreGainType CurrentScoreGainType { get; private set; } = ScoreGainType.Misc;
     public int CurrentClearCountRows { get; private set; }
 
-    private void Start()
+    private void Awake()
     {
         Instance = this;
     }
