@@ -29,7 +29,7 @@ public class ScoreManagement : MonoBehaviour
 
     public int Combo = 1;
 
-    public float BaseLuck;
+    public float BaseLuck = 1;
     public float LuckModifier()
     {
         float l = BaseLuck;

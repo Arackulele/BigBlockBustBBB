@@ -10,7 +10,7 @@ public class MoneyIncreaseConsumable : Consumable
     
     public override string name => "Twice gilded edible gold";
 
-    public override string description() => "Use to gain 10% more money this run, but loose 10% luck.";
+    public override string description() => "Use to gain 10% more money this run, but lose 10% luck.";
 
     public override void OnDrop(Vector2 pos)
     {

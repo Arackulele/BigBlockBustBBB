@@ -6426,6 +6426,23 @@ MonoBehaviour:
       bottomLeft: {r: 0, g: 0, b: 0, a: 0}
       bottomRight: {r: 0, g: 0, b: 0, a: 0}
     TotalScoreTextColor: {r: 0.9622642, g: 0.75821817, b: 0, a: 1}
+  DiamondStage_Theme:
+    BlockSprites:
+    - {fileID: 21300000, guid: e4a2035d341ffdb198662e217b0d5139, type: 3}
+    BlockColors:
+    - {r: 0.13803846, g: 0.6380905, b: 0.8867924, a: 1}
+    - {r: 0.11160557, g: 0.3544035, b: 0.7169812, a: 1}
+    - {r: 0.21106264, g: 0.8773585, b: 0.8437255, a: 1}
+    - {r: 0.2696244, g: 0.7830189, b: 0.6087401, a: 1}
+    BGMaterial: {fileID: 2100000, guid: 6d8b3fec1fa792b919c07a22825cfd60, type: 2}
+    BordBackgroundColor: {r: 0.5172573, g: 0.48460305, b: 0.6226415, a: 1}
+    UIBorderColor: {r: 0.4862745, g: 0.4, b: 0.7647059, a: 1}
+    ScoreTextColor:
+      topLeft: {r: 0, g: 0, b: 0, a: 0}
+      topRight: {r: 0, g: 0, b: 0, a: 0}
+      bottomLeft: {r: 0, g: 0, b: 0, a: 0}
+      bottomRight: {r: 0, g: 0, b: 0, a: 0}
+    TotalScoreTextColor: {r: 0.3020665, g: 0.25098044, b: 0.85490197, a: 1}
   DefaultBlockPalette: {fileID: 11400000, guid: 64aef9111b3a0ee418a379455cadc8f7, type: 2}
   TetrominoBlockPalette: {fileID: 11400000, guid: 36bfbcd52403f20c5b70b9dfeb2be48b, type: 2}
   DiagonalBlockPalette: {fileID: 11400000, guid: 7cf50dbdc06d4f0dd8cc4e40fd88ec04, type: 2}
@@ -8181,6 +8198,7 @@ MonoBehaviour:
   MoneyMult: 1
   UnspentScore: 0
   Combo: 1
+  BaseLuck: 0
 --- !u!114 &1059086485
 MonoBehaviour:
   m_ObjectHideFlags: 0

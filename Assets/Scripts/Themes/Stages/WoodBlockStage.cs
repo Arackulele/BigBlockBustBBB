@@ -13,11 +13,6 @@ public class WoodBlockStage : Stage
 
     public override Theme Theme { get => AssetLoader.Instance.WoodenStage_Theme; }
 
-    public override void AfterBlocksPlaced()
-    {
-        
-    }
-
     public override List<Vector2Int> GetAdditionalClearableBlocks(bool[,] gridMap)
     {
         var clearableBlocks = new HashSet<Vector2Int>();

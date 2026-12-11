@@ -12,7 +12,7 @@ public class LineClearBonusStage : BonusStage
     
     public override string name => "Cookie Bakery";
 
-    public override string description() => "Each consecutive line clear awards more money. A turn without a line clear resets the bonus.";
+    public override string description() => "Each consecutive line clear awards more money. A placement without a line clear resets the bonus.";
     
     public override Theme Theme { get => AssetLoader.Instance.SandStage_Theme; }
     

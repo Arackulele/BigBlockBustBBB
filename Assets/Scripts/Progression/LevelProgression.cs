@@ -44,7 +44,8 @@ public class LevelProgression : MonoBehaviour
             new MossStage(),
             new MountainStage(),
             new MarbleStage(),
-            new CircuitStage()
+            new CircuitStage(),
+            new DiamondStage()
         };
 
     private void Update()
@@ -85,7 +86,7 @@ public class LevelProgression : MonoBehaviour
     List<Stage> RareStage = new List<Stage>();
     List<Stage> EpicStage = new List<Stage>();
 
-    public float RareChance = 30f;
+    public float RareChance = 33f;
     public float EpicChance = 3f;
 
     public Stage SelectNewStage(bool resetPrevious = true)
