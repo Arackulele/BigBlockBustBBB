@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class LevelProgression : MonoBehaviour
@@ -26,27 +27,34 @@ public class LevelProgression : MonoBehaviour
     
     public Type previousStage;
     
-    public List<Stage> StageIndex =
-        new List<Stage>()
+    public Dictionary<Stage, int> StageIndex =
+        new Dictionary<Stage, int>()
         {
-            new DefaultStage(),
-            new SandsStage(),
-            new HillsStage(),
-            new ValleyStage(),
-            new OceanStage(),
-            new GardensStage(),
-            new ForestStage(),
-            new DarkStage(),
-            new WinterStage(),
-            
-            new WoodBlockStage(),
-            new OreStage(),
-            new MossStage(),
-            new MountainStage(),
-            new MarbleStage(),
-            new CircuitStage(),
-            new DiamondStage()
+            {new DefaultStage(), 10},
+            {new SandsStage(), 10},
+            {new HillsStage(), 10},
+            {new ValleyStage(), 10},
+            {new OceanStage(), 10},
+            {new GardensStage(), 10},
+            {new ForestStage(), 10},
+            {new DarkStage(), 10},
+            {new WinterStage(), 10},
         };
+
+    public Dictionary<Stage, int> RareStageIndex =
+        new Dictionary<Stage, int>()
+        {
+
+            { new WoodBlockStage(), 10 },
+            { new OreStage(), 10 },
+            { new MossStage(), 10 },
+            { new MountainStage(), 10 },
+            { new MarbleStage(), 10 },
+            { new CircuitStage(), 10 },
+            { new DiamondStage(), 10 },
+
+        };
+    
 
     private void Update()
     {
@@ -69,52 +77,44 @@ public class LevelProgression : MonoBehaviour
     private void Awake()
     {
         instance = this;
-        
-        foreach (Stage stage in StageIndex)
-        {
-            switch (stage.rarity)
-            {
-                case Rarity.Common: CommonStage.Add(stage); break;
-                case Rarity.Rare: RareStage.Add(stage); break;
-                case Rarity.Epic: EpicStage.Add(stage); break;
-            }
-        }
     }
-    
-    //ToDo: THis is also duplicate code from the shops, randomly selecting from rarity should just be its own helper tool for these types
-    List<Stage> CommonStage = new List<Stage>();
-    List<Stage> RareStage = new List<Stage>();
-    List<Stage> EpicStage = new List<Stage>();
+
 
     public float RareChance = 33f;
-    public float EpicChance = 3f;
 
     public Stage SelectNewStage(bool resetPrevious = true)
     {
         Type previousStageType = GameManager.Instance?.CurrentStage?.GetType();
-        Stage selected;
+        Dictionary<Stage, int> pool;
 
         if (UnityEngine.Random.Range(0f, 100f) * 
                 ScoreManagement.Instance.LuckModifier()
-                    <= RareChance) selected = RareStage.GetRandomItem();
-        //else if (UnityEngine.Random.Range(0f, 100f) <= EpicChance) selected = EpicStage.GetRandomItem();
-        else selected = CommonStage.GetRandomItem();
+                    <= RareChance) pool = RareStageIndex;
+        else pool = StageIndex;
 
-        selected ??= StageIndex.GetRandomItem();
-        
-        if (selected != null && selected.GetType() == previousStageType)
+        List<Stage> FinalIndex = new List<Stage>();
+
+        foreach (KeyValuePair<Stage, int> item in pool)
         {
-            List<Stage> alternatives = StageIndex.FindAll(stage =>
+            for (int i = 0; i < item.Value; i++) FinalIndex.Add(item.Key);
+        }
+        Stage Selected = FinalIndex.GetRandomItem();
+        
+        
+        
+        if (Selected != null && Selected.GetType() == previousStageType)
+        {
+            List<Stage> alternatives = FinalIndex.FindAll(stage =>
                 stage != null && stage.GetType() != previousStageType);
-            selected = alternatives.GetRandomItem();
+            Selected = alternatives.GetRandomItem();
         }
 
         previousStage = previousStageType;
         if (resetPrevious) previousStage = null;
 
         //This is hacky and a little weird tbh
-        return selected == null
+        return Selected == null
             ? null
-            : (Stage)Activator.CreateInstance(selected.GetType());
+            : (Stage)Activator.CreateInstance(Selected.GetType());
     }
 }

@@ -16,7 +16,8 @@ public class ConsumableVisual : DraggableObject
         OnBlockArea,
         
         OnUpgrade,
-        OnConsumable
+        OnConsumable,
+        StageChangeConsumable
     }
 
     public PlacementType type;
