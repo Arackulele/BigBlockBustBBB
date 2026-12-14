@@ -83,7 +83,7 @@ public class GameManager : MonoBehaviour
         ChangeStage(new DefaultStage());
         BlockPlacementArea.instance.CheckPlacements();
 
-        AddUpgrade(new RetriggerFirstLine());
+        //AddUpgrade(new RetriggerFirstLine());
         //AddUpgrade(new GlobalLowMultBonus());
         //AddUpgrade(new MoneyMultBonus());
         //AddConsumable(new GainScoreConsumable());

@@ -82,6 +82,26 @@ public class LevelProgression : MonoBehaviour
 
     public float RareChance = 33f;
 
+    public Stage SelectRandomStageFromAllStages()
+    {
+        List<Stage> stages = new List<Stage>();
+
+        foreach (KeyValuePair<Stage, int> item in StageIndex)
+        {
+            if (item.Value > 0) stages.Add(item.Key);
+        }
+
+        foreach (KeyValuePair<Stage, int> item in RareStageIndex)
+        {
+            if (item.Value > 0) stages.Add(item.Key);
+        }
+
+        Stage selected = stages.GetRandomItem();
+        return selected == null
+            ? null
+            : (Stage)Activator.CreateInstance(selected.GetType());
+    }
+
     public Stage SelectNewStage(bool resetPrevious = true)
     {
         Type previousStageType = GameManager.Instance?.CurrentStage?.GetType();

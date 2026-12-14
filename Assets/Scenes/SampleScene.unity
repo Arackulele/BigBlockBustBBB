@@ -8198,7 +8198,7 @@ MonoBehaviour:
   MoneyMult: 1
   UnspentScore: 0
   Combo: 1
-  BaseLuck: 0
+  BaseLuck: 1
 --- !u!114 &1059086485
 MonoBehaviour:
   m_ObjectHideFlags: 0

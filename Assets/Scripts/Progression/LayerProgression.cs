@@ -57,7 +57,7 @@ public class LayerProgression : MonoBehaviour
         {
             Depth++;
             EventType completedEvent = CurrentLayer[CurrentPosition];
-            CurrentPosition = 0;
+            CurrentPosition = -1;
             GenerateNewLayer(Depth);
             SwitchEvent(completedEvent, CurrentLayer[0]);
             return;
