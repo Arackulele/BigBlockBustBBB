@@ -9,10 +9,10 @@ public class GainLuck : Upgrade
     public override string name => "Bent Horseshoe";
 
     public override string description() =>
-        "Gain 15% Luck.";
+        "Gain 20% Luck.";
 
     public override float LuckModifier()
     {
-        return 0.15f;
+        return 0.2f;
     }
 }

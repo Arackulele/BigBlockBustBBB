@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class UpgradeShop : UpgradeInventory
 {
+    //consider a more beautiful way to handle this
     public List<Upgrade> UpgradeIndex =
         new List<Upgrade>()
         {
@@ -47,7 +48,8 @@ public class UpgradeShop : UpgradeInventory
             new GainFruitTurn(),
             new GainLuck(),
             new GainScoreRareStage(),
-            new GainLuckTemp()
+            new GainLuckTemp(),
+            new TurnSpecificMult()
         };
     
     public List<Upgrade> CommonUpgrades = new List<Upgrade>();

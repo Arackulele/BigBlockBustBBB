@@ -28,7 +28,8 @@ public class ConsumableShop : ConsumableInventory
             new PrecisionBombConsumable(),
             new GainScoreRawConsumable(),
             new LuckIncreaseConsumable(),
-            new MoneyIncreaseConsumable()
+            new MoneyIncreaseConsumable(),
+            new RotateBlockConsumable()
         };
     
     List<Consumable> CommonConsumables = new List<Consumable>();

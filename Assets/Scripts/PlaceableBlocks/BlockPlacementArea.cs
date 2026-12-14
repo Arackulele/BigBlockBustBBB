@@ -59,21 +59,26 @@ public class BlockPlacementArea : MonoBehaviour
         GameObject block = BlockPlacementAreas[index];
         if (block.transform.childCount > 0) Destroy(block.transform.GetChild(0).gameObject);
             
-                GameObject newblock = Instantiate(PlaceBlockPrefab, block.transform);
-                UnplacedBlockScript newBlockScript = newblock.GetComponent<UnplacedBlockScript>();
 
                 List<List<Vector2Int>> palette = GetBlockPalette();
-                if (palette.Count == 0)
-                {
-                    Destroy(newblock);
-                    return;
-                }
+                if (palette.Count == 0) return;
                 List<Vector2Int> shape = new List<Vector2Int>(palette.GetRandomItem());
 
-                RotateShapeRandom(shape);
-
-                newBlockScript.Positions = shape;
+                SetBlock(index, shape, true);
             
+    }
+
+    public void SetBlock(int index, List<Vector2Int> positions, bool rotate)
+    {
+        GameObject block = BlockPlacementAreas[index];
+        if (block.transform.childCount > 0) Destroy(block.transform.GetChild(0).gameObject);
+            
+        GameObject newblock = Instantiate(PlaceBlockPrefab, block.transform);
+        UnplacedBlockScript newBlockScript = newblock.GetComponent<UnplacedBlockScript>();
+        
+        if (rotate)RotateShapeRandom(positions);
+
+        newBlockScript.Positions = positions;
     }
 
     public bool DiscardBlockAt(Vector2 position)
@@ -84,6 +89,21 @@ public class BlockPlacementArea : MonoBehaviour
         Transform block = BlockPlacementAreas[closestIndex].transform.GetChild(0);
         Destroy(block.gameObject);
         StartCoroutine(GetNextBlockSpawns());
+        return true;
+    }
+    
+    public bool RotateBlockAt(Vector2 position)
+    {
+        int closestIndex = GetBlockSlotAt(position);
+        if (closestIndex < 0) return false;
+
+        Transform block = BlockPlacementAreas[closestIndex].transform.GetChild(0);
+        UnplacedBlockScript script = block.GetComponent<UnplacedBlockScript>();
+        List<Vector2Int> positions = RotateShape(script.Positions, 1);
+        Destroy(block.gameObject);
+        
+        SetBlock(closestIndex, positions, false);
+        
         return true;
     }
 
@@ -136,6 +156,12 @@ public class BlockPlacementArea : MonoBehaviour
     private void RotateShapeRandom(List<Vector2Int> shape)
     {
         int rotations = Random.Range(0, 4);
+        RotateShape(shape, rotations);
+    }
+    
+    private List<Vector2Int> RotateShape(List<Vector2Int> shape, int amount)
+    {
+        int rotations = amount;
 
         for (int r = 0; r < rotations; r++)
         {
@@ -145,21 +171,27 @@ public class BlockPlacementArea : MonoBehaviour
                 shape[i] = new Vector2Int(p.y, -p.x);
             }
         }
+
+        return shape;
     }
+
+    public int BlocksLeft = 0;
 
     public void CheckPlacements()
     {
         // TODO: Call this only after a block has been placed.
         bool HaveToRefill = true;
 
+        BlocksLeft = 0;
         foreach (GameObject block in BlockPlacementAreas)
         {
             if (block.transform.childCount > 0)
             {
+                BlocksLeft++;
                 HaveToRefill = false;
-                break;
             }
         }
+        
 
         if (HaveToRefill)
         {

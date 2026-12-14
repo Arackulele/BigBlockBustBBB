@@ -87,8 +87,8 @@ public class GameManager : MonoBehaviour
         //AddUpgrade(new GlobalLowMultBonus());
         //AddUpgrade(new MoneyMultBonus());
         //AddConsumable(new GainScoreConsumable());
-        //AddConsumable(new BombConsumable());
-        //AddConsumable(new FillConsumable());
+        AddConsumable(new PrecisionBombConsumable());
+        AddConsumable(new RotateBlockConsumable());
 
 
         upgradeArea.UpdateArea();

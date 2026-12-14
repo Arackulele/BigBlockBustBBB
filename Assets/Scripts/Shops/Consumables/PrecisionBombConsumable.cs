@@ -5,6 +5,8 @@ public class PrecisionBombConsumable : Consumable
 {
     public override Rarity rarity { get => Rarity.Rare; }
     
+    public override ConsumableVisual.PlacementType Placement { get => ConsumableVisual.PlacementType.OnBoard; }
+    
     public override string name => "Chocolate Candy";
 
     public override string description() => "Place on a Tile on the Board to remove only that tile. Uses Left: " + uses;

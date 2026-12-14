@@ -19,10 +19,4 @@ public class BlockDiscardConsumable : Consumable
             UsedUp();
         }
     }
-
-    public override void OnTurnPassed(int turn)
-    {
-        if (GameManager.Instance.HasConsumable<GainMultConsumable>())
-        GameManager.Instance.AddConsumable(new GainMultConsumable());
-    }
 }
