@@ -38,6 +38,7 @@ public class ShopItem : GameModifier
     
 public enum Rarity
 {
+    Base,
     Common,
     Rare,
     Epic

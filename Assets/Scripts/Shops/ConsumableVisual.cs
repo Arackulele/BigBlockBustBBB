@@ -120,4 +120,10 @@ public class ConsumableVisual : DraggableObject
     {
         pulloutMenu.SetActive(false);
     }
+
+    protected override bool TryHandleSpecialDrop()
+    {
+        ShopItemInventory inventory = GetComponentInParent<ShopItemInventory>();
+        return inventory != null && inventory.TryReorder(gameObject, transform.position);
+    }
 }

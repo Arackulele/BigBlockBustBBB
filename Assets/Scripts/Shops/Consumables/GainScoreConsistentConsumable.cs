@@ -3,7 +3,7 @@ using UnityEngine;
 public class GainScoreConsistentConsumable : Consumable
 {
     //Not available in the shop
-    public override Rarity rarity { get => Rarity.Common; }
+    public override Rarity rarity { get => Rarity.Base; }
 
     public override ConsumableVisual.PlacementType Placement { get => ConsumableVisual.PlacementType.Anywhere; }
 

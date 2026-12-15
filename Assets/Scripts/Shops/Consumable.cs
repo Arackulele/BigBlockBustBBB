@@ -32,6 +32,7 @@ public class Consumable : ShopItem
             case Rarity.Common: s.color = new Color(157f / 255, 236f / 255, 156f / 255); break;
             case Rarity.Rare:   s.color = new Color(135f / 255, 201f / 255, 238f / 255); break;
             case Rarity.Epic:   s.color = new Color(201f / 255, 134f / 255, 238f / 255); break;
+            case Rarity.Base:   s.color = Color.coral; break;
         }
 
         Visual.GetComponent<ConsumableVisual>().Consumable = this;

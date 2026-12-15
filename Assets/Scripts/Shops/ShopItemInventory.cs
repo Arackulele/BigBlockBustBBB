@@ -12,6 +12,23 @@ public abstract class ShopItemInventory : MonoBehaviour
 
     protected abstract List<GameObject> ItemVisuals { get; }
 
+    protected void Populate<T>(IReadOnlyList<T> items, bool shop, Action<GameObject> markAsShopVisual = null)
+        where T : ShopItem
+    {
+        if (items == null) return;
+        int count = items.Count;
+        for (int i = 0; i < count; i++)
+        {
+            T item = items[i];
+            if (item == null) continue;
+            GameObject visual = item.createVisual(VisualParent);
+            if (visual == null) continue;
+            ItemVisuals.Add(visual);
+            if (shop) markAsShopVisual?.Invoke(visual);
+            PositionVisual(visual.transform, GetItemPosition(i, count));
+        }
+    }
+
     public void UpdateArea()
     {
         List<GameObject> visuals = ItemVisuals;
@@ -27,31 +44,27 @@ public abstract class ShopItemInventory : MonoBehaviour
 
     protected abstract void PopulatebyList();
 
-    protected void Populate<T>(List<T> items, bool shop, Action<GameObject> markAsShopVisual)
-        where T : ShopItem
+    public bool TryReorder(GameObject visual, Vector2 worldPosition)
     {
-        if (items == null)
-            return;
-
-        int count = items.Count;
-
-        for (int i = 0; i < count; i++)
+        int oldIndex = ItemVisuals.IndexOf(visual);
+        if (oldIndex < 0) return false;
+        Vector3 localDrop = VisualParent.InverseTransformPoint(worldPosition);
+        if (localDrop.x < LayoutBounds.min.x || localDrop.x > LayoutBounds.max.x ||
+            localDrop.y < LayoutBounds.min.y || localDrop.y > LayoutBounds.max.y) return false;
+        int target = oldIndex;
+        float nearest = float.PositiveInfinity;
+        for (int i = 0; i < ItemVisuals.Count; i++)
         {
-            T item = items[i];
-            if (item == null)
-                continue;
-
-            GameObject visual = item.createVisual(VisualParent);
-            if (visual == null)
-                continue;
-
-            ItemVisuals.Add(visual);
-
-            if (shop)
-                markAsShopVisual(visual);
-
-            PositionVisual(visual.transform, GetItemPosition(i, count));
+            if (ItemVisuals[i] == null) continue;
+            float distance = Vector2.SqrMagnitude((Vector2)ItemVisuals[i].transform.position - worldPosition);
+            if (distance < nearest) { nearest = distance; target = i; }
         }
+        GameObject moved = ItemVisuals[oldIndex];
+        ItemVisuals.RemoveAt(oldIndex);
+        ItemVisuals.Insert(Mathf.Clamp(target, 0, ItemVisuals.Count), moved);
+        for (int i = 0; i < ItemVisuals.Count; i++)
+            if (ItemVisuals[i] != null) PositionVisual(ItemVisuals[i].transform, GetItemPosition(i, ItemVisuals.Count));
+        return true;
     }
 
     private Transform VisualParent => ItemHolder != null ? ItemHolder : transform;

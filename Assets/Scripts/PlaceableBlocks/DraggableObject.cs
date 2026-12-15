@@ -30,7 +30,12 @@ public abstract class DraggableObject : MonoBehaviour
         if (!IsBeingPlaced)
             return;
 
-        if (TryGetValidDropPosition(out Vector2 validPosition))
+        if (TryHandleSpecialDrop())
+        {
+            IsBeingPlaced = false;
+            PlacingObject = false;
+        }
+        else if (TryGetValidDropPosition(out Vector2 validPosition))
         {
             OnPlace(validPosition);
 
@@ -91,6 +96,8 @@ public abstract class DraggableObject : MonoBehaviour
     protected virtual void OnCancelDragging()
     {
     }
+
+    protected virtual bool TryHandleSpecialDrop() => false;
 
 
     protected abstract bool TryGetValidDropPosition(out Vector2 validPosition);

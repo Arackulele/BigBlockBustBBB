@@ -106,4 +106,10 @@ public class UpgradeVisual : DraggableObject
     {
         if (!GameManager.Instance.upgradeArea.gameObject.activeInHierarchy) GameManager.Instance.areaswitcher.Switch();
     }
+
+    protected override bool TryHandleSpecialDrop()
+    {
+        ShopItemInventory inventory = GetComponentInParent<ShopItemInventory>();
+        return inventory != null && inventory.TryReorder(gameObject, transform.position);
+    }
 }
