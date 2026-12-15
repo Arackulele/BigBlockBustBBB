@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class MoreRareStagesConsumable : StageChangeConsumable
+public class MoreRareStagesConsumable : StageChangeConsumable
 {
     
     public override string name => "Travel Coupon";

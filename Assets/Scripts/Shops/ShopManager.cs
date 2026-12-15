@@ -6,7 +6,6 @@ public class ShopManager : MonoBehaviour
     public UpgradeShop shopInventory;
     
     public ConsumableShop consumableShop;
-
     
     public static ShopManager instance;
 
@@ -20,6 +19,9 @@ public class ShopManager : MonoBehaviour
 
     [SerializeField] private GameObject ToActivate;
     [SerializeField] private GameObject ToDeactivate;
+    
+    public ItemPackInventory ItemPackInventory;
+
 
 
     

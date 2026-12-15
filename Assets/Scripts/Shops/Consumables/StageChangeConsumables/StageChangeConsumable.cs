@@ -3,7 +3,7 @@ using UnityEngine;
 
 public abstract class StageChangeConsumable : Consumable
 {
-    public override ConsumableVisual.PlacementType Placement { get => ConsumableVisual.PlacementType.StageChangeConsumable; }
+    public override ConsumableVisual.PlacementType Placement { get => ConsumableVisual.PlacementType.Anywhere; }
 
 
     public virtual Dictionary<Stage, int> ChangeWeight() { return new Dictionary<Stage, int>(); }

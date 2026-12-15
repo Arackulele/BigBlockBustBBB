@@ -68,6 +68,13 @@ public class UpgradeVisual : DraggableObject
     {
         validPosition = transform.position;
 
+        ItemPackInventory pack = GetComponentInParent<ItemPackInventory>();
+        if (pack != null)
+        {
+            Collider2D packArea = pack.GetComponent<Collider2D>();
+            return packArea != null && packArea.OverlapPoint(transform.position);
+        }
+
         if (!IsShop)
         {
             if ( upgrade == null || GameManager.Instance == null || ScoreManagement.Instance == null || GameManager.Instance.upgradeArea == null) return false;
@@ -86,7 +93,12 @@ public class UpgradeVisual : DraggableObject
 
     protected override void OnPlace(Vector2 validPosition)
     {
-        if (IsShop && GameManager.Instance.AddUpgrade(upgrade))
+        ItemPackInventory pack = GetComponentInParent<ItemPackInventory>();
+        if (pack != null)
+        {
+            pack.TryTake(upgrade, gameObject);
+        }
+        else if (IsShop && GameManager.Instance.AddUpgrade(upgrade))
         {
             foreach (GameModifier u in GameManager.Instance.GameModifiers())        { 
                 u.OnItemPurchased(upgrade);

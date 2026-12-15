@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class LessRareStagesConsumable : StageChangeConsumable
+public class LessRareStagesConsumable : StageChangeConsumable
 {
     
     public override string name => "Travel Map";

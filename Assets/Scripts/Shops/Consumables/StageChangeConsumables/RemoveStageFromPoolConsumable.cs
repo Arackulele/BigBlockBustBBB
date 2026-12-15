@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class RemoveStageFromPoolConsumable : StageChangeConsumable
+public class RemoveStageFromPoolConsumable : StageChangeConsumable
 {
     
     public override ConsumableVisual.PlacementType Placement { get => ConsumableVisual.PlacementType.StageChangeConsumable; }
