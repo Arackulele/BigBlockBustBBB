@@ -49,6 +49,8 @@ public abstract class DraggableObject : MonoBehaviour
 
             OnCancelDragging();
         }
+
+        OnStopDragging();
     }
 
     protected virtual void Update()
@@ -94,6 +96,10 @@ public abstract class DraggableObject : MonoBehaviour
 
 
     protected virtual void OnCancelDragging()
+    {
+    }
+
+    protected virtual void OnStopDragging()
     {
     }
 

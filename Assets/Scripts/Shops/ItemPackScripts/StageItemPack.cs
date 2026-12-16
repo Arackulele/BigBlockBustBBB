@@ -17,7 +17,13 @@ public class StageItemPack : ItemPack
         new LessRareStagesConsumable(),
         new MoreRareStagesConsumable(),
         new RemoveStageFromPoolConsumable(),
-        new UpStageChanceConsumable()
+        new UpStageChanceConsumable(),
+        new AddRerollBigConsumable(),
+        new AddRerollConsumable(),
+        new DownStageChanceMassConsumable(),
+        new UpStageChanceBigConsumable(),
+        new UpStageChanceMassConsumable(),
+
     };
 
     public override int ItemCount => 4;

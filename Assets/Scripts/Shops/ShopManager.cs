@@ -21,9 +21,7 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private GameObject ToDeactivate;
     
     public ItemPackInventory ItemPackInventory;
-
-
-
+    
     
     private void Awake()
     {
@@ -49,10 +47,6 @@ public class ShopManager : MonoBehaviour
         
         ToDeactivate.SetActive(false);
         ToActivate.SetActive(true);
-
-        StageReroller.instance.RerollPrice = 0;
-        StageReroller.instance.UpdateRerollButtonText();
-        
         SetUpShop();
     }
 

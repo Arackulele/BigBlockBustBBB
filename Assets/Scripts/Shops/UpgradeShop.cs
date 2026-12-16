@@ -49,7 +49,9 @@ public class UpgradeShop : UpgradeInventory
             new GainLuck(),
             new GainScoreRareStage(),
             new GainLuckTemp(),
-            new TurnSpecificMult()
+            new TurnSpecificMult(),
+            new GainRerollBoardClear(),
+            new GainRerollPermanent()
         };
     
     public List<Upgrade> CommonUpgrades = new List<Upgrade>();

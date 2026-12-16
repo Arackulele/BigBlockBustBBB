@@ -11,23 +11,26 @@ public class StageReroller : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI rerollButtonText;
 
+    public int RerollCount = 1;
+
+    public int RerollRefresh = 1;
+
     private void Start()
     {
         instance = this;
-        UpdateRerollButtonText();
+    }
 
+    private void OnEnable()
+    {
+        if (RerollCount < RerollRefresh) RerollCount = RerollRefresh;
     }
     
-    public int RerollPrice = 0;
-
     public void Reroll()
     {
-        if (ScoreManagement.Instance.SpendMoney(RerollPrice))
+        if (RerollCount > 0)
         {
             GameManager.Instance.CurrentStage = LevelProgression.instance.SelectNewStage(false);
-            if (RerollPrice == 0) RerollPrice = 6;
-            else RerollPrice *= 2;
-            UpdateRerollButtonText();
+            RerollCount--;
         }
     }
 
@@ -41,10 +44,10 @@ public class StageReroller : MonoBehaviour
         }
     }
 
-    public void UpdateRerollButtonText()
+    public void FixedUpdate()
     {
         if (rerollButtonText != null)
-            rerollButtonText.text = $"Reroll ({RerollPrice})";
+            rerollButtonText.text = $"Reroll ({RerollCount})";
     }
         
 }

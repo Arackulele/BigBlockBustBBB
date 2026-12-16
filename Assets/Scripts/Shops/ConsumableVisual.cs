@@ -138,6 +138,11 @@ public class ConsumableVisual : DraggableObject
         if (pulloutMenu != null) pulloutMenu.SetActive(false);
     }
 
+    protected override void OnStopDragging()
+    {
+        if (pulloutMenu != null) pulloutMenu.SetActive(false);
+    }
+
     protected override bool TryHandleSpecialDrop()
     {
         if (GetComponentInParent<ItemPackInventory>() != null) return false;

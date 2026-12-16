@@ -4,7 +4,7 @@ using UnityEngine;
 public class BoardClearScale : Upgrade
 {
 
-    public override Rarity rarity { get => Rarity.Common; }
+    public override Rarity rarity { get => Rarity.Rare; }
     
     public override string name => "Sweeping Broom";
 

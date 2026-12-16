@@ -35,16 +35,16 @@ public class ItemPack : ShopItem
     
     public float RareChance()
     {
-        float x = LevelProgression.instance.CurrentStage;
+        float x = 20;
         x *= ScoreManagement.Instance.LuckModifier();
-        return (float)math.min(40, 8 + x);
+        return x;
     } 
     
     public float EpicChance()
     {
-        float x = LevelProgression.instance.CurrentStage;
+        float x = 4;
         x *= ScoreManagement.Instance.LuckModifier();
-        return (float)math.min(14, 0.3 + x * x/20 );
+        return x;
     } 
     
     public ShopItem SelectItem()
