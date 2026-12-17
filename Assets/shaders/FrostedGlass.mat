@@ -102,15 +102,15 @@ Material:
     - _BandWidth: 0.18
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
-    - _BlurSize: 44.9
-    - _BlurSoftness: 1.11
+    - _BlurSize: 48.2
+    - _BlurSoftness: 0.87
     - _BlurStrength: 1
     - _BlurVariation: 1
-    - _Brightness: 1.34
+    - _Brightness: 0.51
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _Contrast: 0.78
+    - _Contrast: 0.83
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
@@ -122,15 +122,15 @@ Material:
     - _Distortion: 14.3
     - _DstBlend: 0
     - _DstBlendAlpha: 0
-    - _EdgeDarkening: 0.15
-    - _EdgeHighlight: 0.036
-    - _EdgeSize: 0.048
+    - _EdgeDarkening: 0.39
+    - _EdgeHighlight: 0.568
+    - _EdgeSize: 0.08
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _Metallic: 0
-    - _Milkiness: 0.33
+    - _Milkiness: 0.351
     - _NoiseScale: 100
     - _NoiseStrength: 1
     - _OcclusionStrength: 1
@@ -166,7 +166,7 @@ Material:
     - _Color4: {r: 0.33641866, g: 0.5283019, b: 0.49540767, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FlowColor: {r: 0.34999996, g: 0.65, b: 0.62, a: 1}
-    - _GlassColor: {r: 0.13274297, g: 0.16761969, b: 0.1792453, a: 1}
+    - _GlassColor: {r: 0.498131, g: 0.5349101, b: 0.5471698, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _TopColor: {r: 0.24999997, g: 0.45, b: 0.43999997, a: 1}
   m_BuildTextureStacks: []

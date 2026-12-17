@@ -18,7 +18,7 @@ public class GainRerollPermanent : Upgrade
     
     public override void OnRemoved()
     {
-        StageReroller.instance.RerollCount--;
+        StageReroller.instance.RerollRefresh--;
         OnActivate();
     }
 }

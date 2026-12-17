@@ -23,7 +23,6 @@ public class StageItemPack : ItemPack
         new DownStageChanceMassConsumable(),
         new UpStageChanceBigConsumable(),
         new UpStageChanceMassConsumable(),
-
     };
 
     public override int ItemCount => 4;

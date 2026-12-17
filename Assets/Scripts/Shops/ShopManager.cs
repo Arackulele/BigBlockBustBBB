@@ -44,6 +44,7 @@ public class ShopManager : MonoBehaviour
         transform.GetChild(0).gameObject.SetActive(true);
         ContinueButton.SetActive(true);
 
+        StageReroller.instance.Refresh();
         
         ToDeactivate.SetActive(false);
         ToActivate.SetActive(true);

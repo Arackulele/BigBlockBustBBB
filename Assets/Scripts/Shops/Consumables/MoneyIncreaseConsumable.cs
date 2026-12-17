@@ -15,7 +15,7 @@ public class MoneyIncreaseConsumable : Consumable
     public override void OnDrop(Vector2 pos)
     {
         ScoreManagement.Instance.BaseLuck -= 0.1f;
-        ScoreManagement.Instance.MoneyMult += 0.1f;
+        ScoreManagement.Instance.BaseMoneyMult += 0.1f;
         UsedUp();
     }
 }

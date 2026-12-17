@@ -20,7 +20,7 @@ public class StageReroller : MonoBehaviour
         instance = this;
     }
 
-    private void OnEnable()
+    public void Refresh()
     {
         if (RerollCount < RerollRefresh) RerollCount = RerollRefresh;
     }

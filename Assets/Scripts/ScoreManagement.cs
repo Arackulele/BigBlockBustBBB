@@ -23,7 +23,7 @@ public class ScoreManagement : MonoBehaviour
 
     public int Score;
 
-    public double MoneyMult = 1;
+    public float BaseMoneyMult = 1;
 
     public double UnspentScore;
 
@@ -38,6 +38,16 @@ public class ScoreManagement : MonoBehaviour
             l += u.LuckModifier();
         }
         return l;
+    }
+    
+    public float MoneyModifier()
+    {
+        float m = BaseMoneyMult;
+        foreach (GameModifier u in GameManager.Instance.GameModifiers())        {
+            Debug.Log($"Upgrade: {(u == null ? "NULL" : u.ToString())}");
+            m += u.MoneyModifier();
+        }
+        return m;
     }
 
 
@@ -156,7 +166,7 @@ public class ScoreManagement : MonoBehaviour
     public void PutMoney(double amount, Vector2 pos = new Vector2())
     {
         if (amount <= 0) return;
-        amount *= MoneyMult;
+        amount *= MoneyModifier();
 
         StartCoroutine(PutMoneyPoints(amount, pos));
     }
