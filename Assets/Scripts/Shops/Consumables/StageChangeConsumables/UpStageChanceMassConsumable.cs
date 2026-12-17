@@ -19,9 +19,9 @@ public class UpStageChanceMassConsumable : StageChangeConsumable
     {
         return new Dictionary<Stage, int>()
         {
-            {selected, 20},
-            {selected2, 20},
-            {selected3, 20}
+            {selected, 2},
+            {selected2, 2},
+            {selected3, 2}
         };
     }
     

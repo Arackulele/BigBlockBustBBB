@@ -25,9 +25,9 @@ public abstract class GameModifier : Purchasable
     public virtual void OnStageStarted(Stage stage) { }
     public virtual int ScoreGained(int amount) => amount;
     public virtual void OnItemPurchased(ShopItem item) { }
-
-
     public virtual float LuckModifier() => 0;
+    public virtual float MoneyModifier() => 0;
+
 
 
     public virtual List<Vector2Int> GetAdditionalClearableBlocks(bool[,] gridMap) => new List<Vector2Int>();
