@@ -18,3 +18,4 @@ public class LuckIncreaseConsumable : Consumable
         UsedUp();
     }
 }
+ 

@@ -33,13 +33,12 @@ public class LayerProgression : MonoBehaviour
         }
 
         int counter = 1;
-        int max = 13;
+        int max = 12;
 
         while (counter <= max)
         {
            //this is probably cleaner as a switch statement, actually maybe not i think the if else looks better
-           if (counter == max - 2) CurrentLayer.Add(EventType.BossStage);
-           else if (counter == max - 1) CurrentLayer.Add(EventType.BonusStage);
+           if (counter == max - 1) CurrentLayer.Add(EventType.BossStage);
            else if (counter == max) CurrentLayer.Add(EventType.Shop);
            else if (counter == 2) CurrentLayer.Add(EventType.Shop);
            //this will be random event in the future

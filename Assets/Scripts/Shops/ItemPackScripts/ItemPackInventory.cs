@@ -50,7 +50,12 @@ public class ItemPackInventory : ShopItemInventory
     {
         PackVisuals.Remove(visual);
         Destroy(visual);
-        ItemsTaken++;
+        if (visual.GetComponent<UpgradeVisual>() != null)
+        {
+            if (ItemsToTake <= ItemsTaken + 3) ItemsTaken += 3;
+            else return;
+        }
+        else ItemsTaken++;
         if (IsDepleted)
         {
             foreach (GameObject remaining in PackVisuals)

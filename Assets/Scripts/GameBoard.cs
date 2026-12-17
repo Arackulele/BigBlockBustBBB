@@ -143,11 +143,16 @@ public class GameBoard : MonoBehaviour
         ClearBlockAtPos(pos.x, pos.y);
     }
 
-    public void ClearBoard()
+    public void ClearBoard(List<Vector2Int> additionalBlocks = null)
     {
         bool[,] gridBeforeClear = (bool[,])GridMap.Clone();
         List<Vector2Int> clearableBlocks = GetClearableBlocks(gridBeforeClear, out int clearCountRows, out int clearCountCollumns, out int clearCountMisc);
         int clearCountTotal = clearCountRows + clearCountCollumns + clearCountMisc;
+        if (additionalBlocks != null && additionalBlocks.Count < 0)
+        {
+            clearCountTotal += Math.Max(1, additionalBlocks.Count / 7);
+            AddUniqueRange(clearableBlocks, additionalBlocks);
+        }
         if (clearCountTotal > 0)
         {
             foreach (Vector2Int bl in clearableBlocks)
@@ -216,6 +221,11 @@ public class GameBoard : MonoBehaviour
     private static void AddUnique(List<Vector2Int> positions, Vector2Int position)
     {
         if (!positions.Contains(position)) positions.Add(position);
+    }
+    
+    private static void AddUniqueRange(List<Vector2Int> positions, List<Vector2Int> toAdd)
+    {
+        foreach (Vector2Int pos in toAdd) if (!positions.Contains(pos)) positions.Add(pos);
     }
     
     public void EmptyBoard()
